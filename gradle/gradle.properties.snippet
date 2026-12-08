@@ -1,0 +1,11 @@
+# >>> mendix-speedup >>>
+# Mendix local build acceleration (Gradle 8.5 & 9.5.1)
+# NOTE: Do NOT enable org.gradle.configuration-cache=true globally — Mendix's
+# :copyDeploymentArtifacts task fails under configuration cache.
+org.gradle.daemon=true
+org.gradle.daemon.idletimeout=1800000
+org.gradle.caching=true
+org.gradle.parallel=true
+org.gradle.vfs.watch=true
+org.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC
+# <<< mendix-speedup <<<

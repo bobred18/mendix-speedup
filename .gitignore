@@ -1,0 +1,9 @@
+bin/
+obj/
+*.bak
+*.log
+*.jfr
+*.aot
+*.jsa
+.DS_Store
+Thumbs.db

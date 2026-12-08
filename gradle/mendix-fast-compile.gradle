@@ -1,0 +1,19 @@
+// Keep Gradle incremental Java compilation intact for Mendix Studio Pro / mxbuild builds.
+// Mendix's legacy `clean-custom-classes` task wipes `deployment/run/bin` before every compile,
+// forcing full recompilation of every .java file. Gradle's incremental JavaCompile already
+// removes stale .class files when .java sources are deleted or renamed.
+// Studio Pro's "App -> Clean Deployment Directory" invokes Gradle's `clean` task, which still
+// performs a full clean build. Set MENDIX_DISABLE_FAST_COMPILE=1 to bypass at any time.
+if (System.getenv("MENDIX_DISABLE_FAST_COMPILE") != "1") {
+    gradle.projectsEvaluated {
+        rootProject.allprojects { proj ->
+            if (proj.name == "deployment"
+                    && proj.tasks.findByName("clean-custom-classes") != null
+                    && proj.tasks.findByName("compile") != null) {
+                proj.tasks.named("clean-custom-classes").configure {
+                    enabled = false
+                }
+            }
+        }
+    }
+}

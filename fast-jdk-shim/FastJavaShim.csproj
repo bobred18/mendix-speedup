@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ShimTfm Condition="'$(ShimTfm)' == ''">net8.0</ShimTfm>
+    <TargetFramework>$(ShimTfm)</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <AssemblyName>FastJavaShim</AssemblyName>
+    <Optimize>true</Optimize>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+</Project>
